@@ -1,0 +1,254 @@
+
+/* 
+   RESET
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+   BACKGROUND
+*/
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #dceeff,
+        #fff8df,
+        #e2f9e9
+    );
+    color: #24558b;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND DECORATION */
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #ffdf70;
+    border-radius: 50%;
+    top: -120px;
+    left: -100px;
+    opacity: 0.45;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #80d9a0;
+    border-radius: 50%;
+    bottom: -150px;
+    right: -100px;
+    opacity: 0.45;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 
+   HEADER
+*/
+.header {
+    width: 100%;
+    padding: 28px 55px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+}
+
+/* 
+   LOGIN BUTTON
+*/
+.login-btn {
+    padding: 13px 30px;
+    background: #2878e8;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #175fbd;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(40, 120, 232, 0.2);
+}
+
+/* 
+   MAIN CONTENT
+*/
+.landing-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 65px 30px 50px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* 
+   WELCOME SECTION
+*/
+.welcome-section {
+    margin-bottom: 0;
+}
+
+.welcome-label {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #28a765;
+    margin-bottom: 15px;
+}
+
+.welcome-section h1 {
+    font-size: 52px;
+    font-weight: 800;
+    color: #24558b;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.welcome-section h1 span {
+    color: #2878e8;
+}
+
+.welcome-description {
+    font-size: 16px;
+    color: #718096;
+    line-height: 1.7;
+}
+
+/* 
+   WORKSHOP IMAGE / LOGO
+*/
+.workshop-section {
+    width: 100%;
+    max-width: 850px;
+    margin: 25px auto 0;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.workshop-image {
+    display: block;
+    width: 75%;
+    max-width: 650px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    margin: 0 auto;
+}
+
+/* 
+   INFORMATION SECTION
+*/
+.information-section {
+    margin-top: 70px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 15px;
+}
+
+.information-section h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+    color: #24558b;
+}
+
+.information-section p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* 
+   LOGO CONTAINER
+*/
+.logo-container {
+    width: 100%;
+    text-align: center;
+    margin-top: 0;
+}
+
+.logo-image {
+    display: block;
+    width: 75%;
+    max-width: 650px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* TULISAN DI BAWAH LOGO */
+.logo-caption {
+    margin-top: 20px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #24558b;
+}
+
+/* 
+   RESPONSIVE
+*/
+@media screen and (max-width: 600px) {
+
+    .header {
+        padding: 22px 20px;
+    }
+
+    .landing-content {
+        padding: 65px 20px 35px;
+    }
+
+    .welcome-label {
+        font-size: 13px;
+        letter-spacing: 3px;
+    }
+
+    .welcome-section h1 {
+        font-size: 34px;
+    }
+
+    .welcome-description {
+        font-size: 14px;
+    }
+
+    .workshop-section {
+        margin-top: -15px;
+    }
+
+    .workshop-image {
+        width: 95%;
+        height: auto;
+    }
+
+    .logo-image {
+        width: 95%;
+    }
+
+    .logo-caption {
+        font-size: 13px;
+    }
+
+    .login-btn {
+        padding: 11px 22px;
+    }
+}

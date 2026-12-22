@@ -1,0 +1,338 @@
+/* =====================================
+   FLOATING NAVIGATION - ZIO MOTOR
+===================================== */
+
+.main-header {
+    width: 100%;
+    padding: 20px 35px;
+    position: relative;
+    z-index: 100;
+}
+
+
+/* =====================================
+   NAVBAR CONTAINER
+===================================== */
+
+.floating-navbar {
+    width: 100%;
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 25px;
+
+    background: rgba(255, 255, 255, 0.88);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 8px 25px rgba(36, 85, 139, 0.09);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+
+/* =====================================
+   BRAND
+===================================== */
+
+.navbar-brand-custom {
+    text-decoration: none;
+
+    color: #24558b;
+
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+}
+
+.navbar-brand-custom span {
+    color: #e5a52e;
+}
+
+
+/* =====================================
+   NAVIGATION MENU
+===================================== */
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+}
+
+.nav-link-custom {
+    text-decoration: none;
+
+    color: #52677e;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 11px 17px;
+
+    border-radius: 13px;
+
+    transition: all 0.25s ease;
+}
+
+
+/* HOVER */
+
+.nav-link-custom:hover {
+    background: #edf4fc;
+    color: #24558b;
+}
+
+
+/* ACTIVE MENU */
+
+.nav-link-custom.active {
+    background: #e6f1ff;
+    color: #24558b;
+}
+
+
+/* =====================================
+   USER INFORMATION
+===================================== */
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-greeting {
+    color: #52677e;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.user-greeting b {
+    color: #24558b;
+}
+
+.user-role {
+    display: block;
+
+    color: #8a9aab;
+
+    font-size: 11px;
+    text-transform: capitalize;
+
+    margin-top: 2px;
+}
+
+
+/* =====================================
+   LOGOUT BUTTON
+===================================== */
+
+.logout-button {
+    text-decoration: none;
+
+    background: #24558b;
+    color: white;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    padding: 11px 22px;
+
+    border-radius: 13px;
+
+    transition: all 0.25s ease;
+
+    white-space: nowrap;
+}
+
+.logout-button:hover {
+    background: #183c68;
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 12px rgba(36, 85, 139, 0.2);
+}
+
+
+/* =====================================
+   NOTIFICATION
+===================================== */
+
+.notification-container {
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1050px) {
+
+    .main-header {
+        padding: 15px 20px;
+    }
+
+    .floating-navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar-menu {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .navbar-user {
+        margin-left: auto;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .main-header {
+        padding: 12px;
+    }
+
+    .floating-navbar {
+        padding: 15px;
+        border-radius: 18px;
+    }
+
+    .navbar-brand-custom {
+        font-size: 19px;
+    }
+
+    .navbar-user {
+        gap: 8px;
+    }
+
+    .user-greeting {
+        font-size: 11px;
+    }
+
+    .logout-button {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .navbar-menu {
+        justify-content: flex-start;
+        gap: 3px;
+    }
+
+    .nav-link-custom {
+        font-size: 12px;
+        padding: 9px 10px;
+    }
+
+}
+
+
+/* =====================================
+   IKON KERANJANG NAVBAR
+===================================== */
+
+.nav-link-custom.nav-keranjang {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 44px;
+
+    padding: 0;
+
+    color: #52677e;
+    background: transparent;
+}
+
+.nav-link-custom.nav-keranjang svg {
+    display: block;
+
+    width: 23px;
+    height: 23px;
+
+    stroke: currentColor;
+    fill: none;
+
+    flex-shrink: 0;
+}
+
+.nav-link-custom.nav-keranjang:hover,
+.nav-link-custom.nav-keranjang.active {
+    color: #24558b;
+    background: #e6f1ff;
+}
+
+/* BADGE JUMLAH KERANJANG */
+
+.nav-keranjang .cart-count {
+    position: absolute;
+
+    top: -3px;
+    right: -3px;
+
+    min-width: 18px;
+    height: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 4px;
+
+    border-radius: 50%;
+
+    background: #e53935;
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* FONT HEADER SAMA DI SEMUA HALAMAN */
+.main-header {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* LOGO SELALU TAMPIL, MENU PAS DI TENGAH */
+.main-header .floating-navbar .navbar-brand-custom {
+    display: block;
+    justify-self: start;
+}
+
+.main-header .floating-navbar .navbar-menu {
+    margin: 0;
+}
+
+@media (min-width: 1051px) {
+    .main-header .floating-navbar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+    }
+
+    .main-header .floating-navbar .navbar-user {
+        justify-self: end;
+    }
+}

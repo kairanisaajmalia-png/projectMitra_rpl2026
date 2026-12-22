@@ -1,0 +1,296 @@
+/*
+   RESET
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/*
+   BACKGROUND
+*/
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #dceeff,
+        #fff8df,
+        #e2f9e9
+    );
+
+    color: #24558b;
+    padding: 30px;
+}
+
+/* HEADER: samakan dengan Dashboard & Katalog */
+.main-header {
+    width: calc(100% + 60px);
+    margin: -30px -30px 0;
+}
+
+
+/*
+   INFORMASI BENGKEL
+*/
+
+.information-section {
+    width: 100%;
+    padding: 35px 7%;
+}
+
+
+/*
+   JUDUL HALAMAN
+*/
+
+.judul-informasi {
+    color: #24558b;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/*
+   AREA KARTU DAN PETA
+*/
+
+.information-container {
+    width: 100%;
+    height: 600px;
+
+    display: flex;
+    align-items: stretch;
+
+    border-radius: 25px;
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(36, 85, 139, 0.12);
+}
+
+
+/*
+   KARTU INFORMASI KIRI
+*/
+
+.information-content {
+    width: 42%;
+    min-width: 390px;
+
+    padding: 35px;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/*
+   DETAIL INFORMASI
+*/
+
+.information-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.information-item:last-child {
+    margin-bottom: 0;
+}
+
+
+/*
+   IKON INFORMASI
+*/
+
+.information-icon {
+    min-width: 48px;
+    height: 48px;
+
+    background: #eaf3ff;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+
+/*
+   JUDUL DETAIL
+*/
+
+.information-item h3 {
+    color: #24558b;
+    font-size: 17px;
+
+    margin-bottom: 6px;
+}
+
+
+/*
+   KETERANGAN
+*/
+
+.information-item p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/*
+   NOMOR CONTACT PERSON
+*/
+
+.contact-detail > p {
+    color: #718096;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+
+/*
+   TOMBOL INFORMASI
+*/
+
+.information-buttons {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.contact-button,
+.navigation-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 16px;
+
+    border-radius: 9px;
+    text-decoration: none;
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+/* TOMBOL TELEPON */
+
+.contact-button {
+    background: #25a765;
+}
+
+.contact-button:hover {
+    background: #198650;
+    transform: translateY(-2px);
+}
+
+
+/* TOMBOL RUTE */
+
+.navigation-button {
+    background: #2878e8;
+}
+
+.navigation-button:hover {
+    background: #175fbd;
+    transform: translateY(-2px);
+}
+
+
+/*
+   GOOGLE MAPS SEBELAH KANAN
+*/
+
+.map-container {
+    flex: 1;
+
+    min-width: 0;
+    height: 100%;
+
+    position: relative;
+    z-index: 1;
+}
+
+.map-container iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+}
+
+
+/*
+   RESPONSIVE
+*/
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    /* HEADER: samakan dengan Dashboard & Katalog */
+    .main-header {
+        width: calc(100% + 30px);
+        margin: -15px -15px 0;
+    }
+
+    .information-section {
+        padding: 25px 0;
+    }
+
+    .judul-informasi {
+        font-size: 25px;
+        margin-bottom: 22px;
+    }
+
+    .information-container {
+        height: auto;
+        flex-direction: column;
+    }
+
+    .information-content {
+        width: 100%;
+        min-width: 0;
+
+        padding: 25px;
+    }
+
+    .map-container {
+        width: 100%;
+        height: 400px;
+        min-height: 400px;
+    }
+
+}

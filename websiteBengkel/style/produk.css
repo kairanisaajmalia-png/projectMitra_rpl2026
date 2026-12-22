@@ -1,0 +1,373 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    background: linear-gradient(
+        120deg,
+        #e8f3fa,
+        #fffbea,
+        #e8f8ed
+    );
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+.header-produk {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header-produk h1 {
+    margin: 25px 0 10px;
+    font-size: 30px;
+}
+
+.header-produk p {
+    color: #666;
+}
+
+.header-produk .btn-kembali {
+    display: block;
+    width: fit-content;
+    margin-right: auto;
+    margin-left: 0;
+}
+.header-produk .btn-kembali {
+    display: block;
+    width: fit-content;
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.btn-kembali {
+    display: inline-block;
+    background: #2D7DE1;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.btn-kembali:hover {
+    background: #285A85;
+}
+
+.filter-produk {
+    display: grid;
+    grid-template-columns: 5fr 3fr 2fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.filter-produk input,
+.filter-produk select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.keranjang {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 25px;
+}
+
+.grid-produk {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.card-produk {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.card-produk:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.foto-produk {
+    height: 190px;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.foto-produk img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tanpa-gambar {
+    color: #999;
+}
+
+.detail-produk {
+    padding: 15px;
+}
+
+.detail-produk h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.kategori {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.baris-harga {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.harga {
+    color: #239B56;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+
+
+.btn-tambah {
+    width: 34px;
+    height: 34px;
+
+    background: transparent;
+    border: 1.5px solid #239B56;
+    border-radius: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ikon-plus {
+    position: relative;
+    width: 14px;
+    height: 14px;
+}
+
+.ikon-plus::before,
+.ikon-plus::after {
+    content: "";
+    position: absolute;
+    background-color: #239B56;
+    border-radius: 2px;
+}
+
+.ikon-plus::before {
+    width: 14px;
+    height: 2px;
+    top: 6px;
+    left: 0;
+}
+
+.ikon-plus::after {
+    width: 2px;
+    height: 14px;
+    top: 0;
+    left: 6px;
+}
+
+.btn-tambah:active {
+    background-color: #239B56;
+}
+
+.btn-tambah:active .ikon-plus::before,
+.btn-tambah:active .ikon-plus::after {
+    background-color: white;
+}
+
+.stok {
+    font-size: 13px;
+    color: #777;
+    margin-top: 10px;
+}
+
+.pesan-kosong {
+    color: #777;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+    .grid-produk {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 94%;
+    }
+
+    .grid-produk {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .filter-produk {
+        grid-template-columns: 5fr 3fr 2fr;
+        gap: 6px;
+    }
+
+    .filter-produk input,
+    .filter-produk select {
+        padding: 10px 6px;
+        font-size: 11px;
+    }
+
+    .foto-produk {
+        height: 140px;
+    }
+}
+
+#produkTidakAda {
+    display: none;
+    text-align: center;
+    color: #777;
+    font-size: 15px;
+    margin: 40px 0;
+}
+
+/* NOTIFIKASI KERANJANG */
+.keranjang {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.keranjang .cart-count {
+    position: absolute !important;
+
+    /* Menumpuk di gagang kiri atas keranjang */
+    top: -3px !important;
+    left: -3px !important;
+    right: auto !important;
+
+    width: 14px;
+    height: 14px;
+
+    background: #e53935;
+    color: white;
+    border: 1px solid white;
+    border-radius: 50%;
+
+    font-size: 8px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+
+/* =====================================
+   NOTIFIKASI KERANJANG
+===================================== */
+
+.notifikasi {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translate(-50%, -20px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 9999;
+    pointer-events: none;
+    max-width: calc(100% - 30px);
+}
+
+.notifikasi.aktif {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.notifikasi.berhasil {
+    color: #218838;
+    border-left: 4px solid #28a745;
+}
+
+.notifikasi.gagal {
+    color: #d93025;
+    border-left: 4px solid #e53935;
+}
+
+#ikonNotifikasi {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   FOOTER PRODUK
+===================================== */
+
+.footer-produk {
+    margin-top: 60px;
+    padding-bottom: 25px;
+}
+
+.footer-produk .btn-kembali {
+    display: inline-block;
+    text-decoration: none;
+}

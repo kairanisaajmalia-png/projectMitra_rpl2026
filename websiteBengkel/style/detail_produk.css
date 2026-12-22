@@ -1,0 +1,361 @@
+
+/* RESET*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BACKGROUND*/
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #dceeff,
+        #fff8df,
+        #e2f9e9
+    );
+    color: #24558b;
+    padding: 30px 0;
+}
+
+/* CONTAINER*/
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVIGASI*/
+.top-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.btn-kembali,
+.btn-belanja {
+    display: inline-block;
+    padding: 12px 22px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.btn-kembali {
+    background: #ffffff;
+    color: #24558b;
+    box-shadow: 0 4px 12px rgba(40, 90, 150, 0.1);
+}
+
+.btn-belanja {
+    background: #2878e8;
+    color: #ffffff;
+}
+
+.btn-kembali:hover {
+    background: #eaf3ff;
+}
+
+.btn-belanja:hover {
+    background: #175fbd;
+    transform: translateY(-2px);
+}
+
+/* DETAIL PRODUK*/
+.detail-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 22px;
+    box-shadow: 0 10px 25px rgba(40, 90, 150, 0.12);
+}
+
+/* FOTO PRODUK */
+.detail-image {
+    width: 100%;
+    min-height: 350px;
+    background: #ffffff;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.detail-image img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    padding: 20px;
+}
+
+.gambar-kosong {
+    width: 100%;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #718096;
+    background: #f1f5f9;
+    border-radius: 12px;
+}
+
+/* INFORMASI PRODUK */
+.detail-info {
+    padding: 15px;
+}
+
+.label-produk {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #28a765;
+    margin-bottom: 15px;
+}
+
+.detail-info h1 {
+    font-size: 32px;
+    color: #24558b;
+    margin-bottom: 18px;
+}
+
+.detail-harga {
+    font-size: 27px;
+    font-weight: bold;
+    color: #2878e8;
+}
+
+.detail-divider {
+    height: 1px;
+    background: #dce6f0;
+    margin: 25px 0;
+}
+
+.detail-item {
+    margin-bottom: 25px;
+}
+
+.detail-item h3 {
+    font-size: 17px;
+    color: #24558b;
+    margin-bottom: 10px;
+}
+
+.detail-item p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #718096;
+}
+
+/* 
+   PRODUK LAINNYA
+ */
+.produk-lainnya {
+    margin-top: 65px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    color: #24558b;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    font-size: 15px;
+    color: #718096;
+}
+
+/* GRID PRODUK */
+.produk-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+/* KARTU PRODUK */
+.produk-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 7px 20px rgba(40, 90, 150, 0.1);
+    transition: 0.3s;
+}
+
+.produk-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(40, 90, 150, 0.15);
+}
+
+/* GAMBAR PRODUK */
+.produk-image {
+    width: 100%;
+    height: 190px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.produk-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+}
+
+/* INFORMASI KARTU */
+.produk-info {
+    padding: 18px;
+}
+
+.produk-info h3 {
+    font-size: 16px;
+    color: #24558b;
+    margin-bottom: 12px;
+}
+
+.harga {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2878e8;
+    margin-bottom: 18px;
+}
+
+/* TOMBOL DETAIL */
+.btn-detail {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    text-align: center;
+    text-decoration: none;
+    background: #2878e8;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-detail:hover {
+    background: #175fbd;
+}
+
+/* 
+   PRODUK KOSONG
+ */
+.produk-kosong {
+    color: #718096;
+    padding: 25px;
+}
+
+/* 
+   FOOTER
+ */
+.footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 25px;
+    color: #718096;
+    font-size: 13px;
+}
+
+/* 
+   RESPONSIVE
+ */
+@media screen and (max-width: 900px) {
+
+    .produk-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail-container {
+        gap: 25px;
+        padding: 25px;
+    }
+
+    .detail-info h1 {
+        font-size: 27px;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 20px 0;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .top-navigation {
+        gap: 10px;
+    }
+
+    .btn-kembali,
+    .btn-belanja {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+
+    .detail-container {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .detail-image {
+        min-height: 250px;
+    }
+
+    .detail-info {
+        padding: 5px;
+    }
+
+    .detail-info h1 {
+        font-size: 25px;
+    }
+
+    .detail-harga {
+        font-size: 23px;
+    }
+
+    .produk-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .produk-image {
+        height: 135px;
+    }
+
+    .produk-info {
+        padding: 12px;
+    }
+
+    .produk-info h3 {
+        font-size: 14px;
+    }
+
+    .harga {
+        font-size: 14px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+}
