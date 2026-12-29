@@ -1,0 +1,72 @@
+/* Memakai tampilan yang sama dengan halaman informasi pelanggan */
+@import url('informasi.css');
+
+/* TOMBOL EDIT & HAPUS */
+.edit-button,
+.delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 16px;
+
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: inherit;
+
+    transition: 0.3s;
+}
+
+.edit-button {
+    background: #2878e8;
+}
+
+.edit-button:hover {
+    background: #175fbd;
+    transform: translateY(-2px);
+}
+
+.delete-button {
+    background: #d64545;
+}
+
+.delete-button:hover {
+    background: #b23030;
+    transform: translateY(-2px);
+}
+
+.delete-button:disabled {
+    background: #c9a3a3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Teks bantuan di form */
+.form-hint {
+    color: #718096;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Edit (kiri) dan Hapus (kanan) sejajar, tepat di bawah nomor telepon */
+.contact-detail .information-buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.contact-detail .edit-button,
+.contact-detail .delete-button {
+    padding: 11px 20px;
+    white-space: nowrap;
+}

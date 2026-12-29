@@ -1,0 +1,664 @@
+
+/* 
+   RESET
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+   BACKGROUND
+ */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    background: linear-gradient(
+        120deg,
+        #e8f3fa,
+        #fffbea,
+        #e8f8ed
+    );
+    min-height: 100vh;
+}
+
+/* 
+   CONTAINER
+ */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* 
+   HEADER KATALOG
+ */
+.header-katalog {
+    margin-bottom: 30px;
+}
+
+.header-katalog h1 {
+    font-size: 32px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.header-katalog p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* 
+   TOMBOL KEMBALI
+ */
+.btn-kembali,
+.btn-kembali-produk {
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    background: #2D7DE1;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+}
+
+.btn-kembali:hover,
+.btn-kembali-produk:hover {
+    background: #285A85;
+}
+
+/* 
+   FILTER KATALOG
+ */
+.filter-katalog {
+    display: grid;
+    grid-template-columns: 7fr 3fr;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter-katalog input,
+.filter-katalog select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    background: #fff;
+    outline: none;
+}
+
+.filter-katalog input:focus,
+.filter-katalog select:focus {
+    border-color: #2D7DE1;
+}
+
+.filter-katalog button {
+    display: none;
+}
+
+/* 
+   JUDUL SECTION
+ */
+.judul-section {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #222;
+}
+
+/* 
+   GRID MEREK
+ */
+.grid-merek {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+    gap: 20px;
+}
+
+/* 
+   BOX MEREK
+ */
+.card-merek {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    min-height: 190px;
+    padding: 25px 20px;
+
+    background: #fff;
+    border-radius: 12px;
+
+    text-decoration: none;
+    color: #222;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.card-merek:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* 
+   LOGO MEREK
+ */
+.logo-merek {
+    width: 130px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 14px;
+}
+
+/* 
+   NAMA MEREK
+ */
+.card-merek h3 {
+    color: #222;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+
+/* 
+   LINK LIHAT PRODUK
+ */
+.link-produk {
+    display: inline-block;
+    margin-top: 3px;
+
+    color: #239B56;
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.card-merek:hover .link-produk {
+    color: #176B3A;
+    text-decoration: underline;
+}
+
+/* Pastikan semua teks di kartu tidak bergaris bawah */
+.card-merek,
+.card-merek:hover,
+.card-merek h3,
+.card-merek:hover h3 {
+    text-decoration: none;
+}
+
+/* 
+   GRID PRODUK
+ */
+.grid-produk {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 22px;
+}
+
+/* 
+   BOX PRODUK
+ */
+.card-produk {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.card-produk:hover {
+    transform: translateY(-3px);
+}
+
+/* 
+   FOTO PRODUK
+ */
+.foto-produk {
+    width: 100%;
+    height: 200px;
+    background: #eee;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-produk img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tanpa-gambar {
+    color: #888;
+}
+
+/* 
+   DETAIL PRODUK
+ */
+.detail-produk {
+    padding: 18px;
+}
+
+.detail-produk h3 {
+    font-size: 17px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.kategori {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.harga {
+    color: #239B56;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.stok {
+    color: #555;
+    font-size: 14px;
+}
+
+/* 
+   PESAN KOSONG
+ */
+.pesan-kosong {
+    color: #888;
+    padding: 20px 0;
+}
+
+/* 
+   RESPONSIVE
+ */
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .filter-katalog {
+        grid-template-columns: 1fr;
+    }
+
+    .header-katalog h1 {
+        font-size: 27px;
+    }
+
+    .grid-merek {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card-merek {
+        min-height: 165px;
+        padding: 20px 10px;
+    }
+
+    .logo-merek {
+        width: 110px;
+        height: 55px;
+    }
+
+    .card-merek h3 {
+        font-size: 18px;
+    }
+}
+
+/* =====================================
+   FOOTER KATALOG
+===================================== */
+
+.footer-katalog {
+    margin-top: 60px;
+    padding-bottom: 25px;
+}
+
+.footer-katalog .btn-kembali {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* HEADER KATALOG */
+.header-katalog {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+/* TOMBOL LOGOUT */
+.btn-logout {
+    text-decoration: none;
+    background: #e53935;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background: #c62828;
+}
+
+
+/* JUDUL KATALOG PRODUK */
+
+.judul-katalog {
+    color: #24558b;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+/* =====================================
+   RESPONSIVE JUDUL KATALOG
+===================================== */
+
+@media (max-width: 768px) {
+
+    .judul-katalog {
+        font-size: 25px;
+        margin-bottom: 22px;
+    }
+
+}
+
+
+/* =====================================
+   KERANJANG PADA HEADER
+===================================== */
+
+.nav-keranjang {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 5px 8px;
+}
+
+.nav-keranjang svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+}
+
+.nav-keranjang .cart-count {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #e53935;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+
+    border-radius: 50px;
+}
+
+
+/* =====================================
+   PENCARIAN DAN PENGURUTAN DETAIL PRODUK
+===================================== */
+
+.filter-detail-produk {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 30px;
+}
+
+/* INPUT PENCARIAN - 70% */
+
+.input-cari-produk {
+    flex: 7;
+    width: 70%;
+    min-width: 0;
+    padding: 13px 15px;
+
+    border: 1px solid #ccc;
+    border-radius: 7px;
+
+    font-size: 15px;
+    background: #fff;
+    color: #222;
+    outline: none;
+}
+
+.input-cari-produk:focus {
+    border-color: #2D7DE1;
+}
+
+.input-cari-produk::placeholder {
+    color: #999;
+}
+
+/* DROPDOWN PENGURUTAN - 30% */
+
+.select-urut-produk {
+    flex: 3;
+    width: 30%;
+    min-width: 0;
+    padding: 13px 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 7px;
+
+    font-size: 14px;
+    background: #fff;
+    color: #222;
+    outline: none;
+    cursor: pointer;
+}
+
+.select-urut-produk:focus {
+    border-color: #2D7DE1;
+}
+
+
+/* =====================================
+   TOMBOL TAMBAH KERANJANG (+)
+===================================== */
+
+.baris-harga {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.baris-harga .harga {
+    margin-bottom: 10px;
+}
+
+/* LINGKARAN HIJAU */
+
+.btn-tambah {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #239B56;
+    color: #ffffff;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-tambah:hover {
+    background-color: #176B3A;
+    transform: scale(1.08);
+}
+
+.btn-tambah:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* BENTUK TANDA PLUS */
+
+.ikon-plus {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+
+.ikon-plus::before,
+.ikon-plus::after {
+    content: "";
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 2px;
+}
+
+.ikon-plus::before {
+    width: 14px;
+    height: 2px;
+    top: 6px;
+    left: 0;
+}
+
+.ikon-plus::after {
+    width: 2px;
+    height: 14px;
+    top: 0;
+    left: 6px;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .filter-detail-produk {
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    .input-cari-produk {
+        padding: 11px 9px;
+        font-size: 12px;
+    }
+
+    .select-urut-produk {
+        padding: 11px 5px;
+        font-size: 11px;
+    }
+
+    .btn-tambah {
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+    }
+
+}
+
+
+
+/* =====================================
+   NOTIFIKASI KERANJANG
+===================================== */
+
+.notifikasi-keranjang {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    z-index: 9999;
+
+    width: max-content;
+    max-width: calc(100% - 30px);
+
+    padding: 15px 22px;
+
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+
+    border-radius: 9px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translate(-50%, -15px);
+
+    transition: 0.3s ease;
+}
+
+.notifikasi-keranjang.muncul {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, 0);
+}
+
+/* NOTIFIKASI BERHASIL */
+.notifikasi-keranjang.berhasil {
+    background-color: #239B56;
+}
+
+/* NOTIFIKASI GAGAL */
+.notifikasi-keranjang.gagal {
+    background-color: #e53935;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .notifikasi-keranjang {
+        top: 15px;
+        width: calc(100% - 30px);
+        max-width: 400px;
+    }
+}

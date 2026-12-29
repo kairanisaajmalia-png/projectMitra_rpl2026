@@ -1,0 +1,318 @@
+/* Memakai tampilan yang sama dengan halaman informasi pelanggan */
+@import url('informasi.css');
+
+/* TOMBOL EDIT & HAPUS */
+.edit-button,
+.delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 16px;
+
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: inherit;
+
+    transition: 0.3s;
+}
+
+.edit-button {
+    background: #2878e8;
+}
+
+.edit-button:hover {
+    background: #175fbd;
+    transform: translateY(-2px);
+}
+
+.delete-button {
+    background: #d64545;
+}
+
+.delete-button:hover {
+    background: #b23030;
+    transform: translateY(-2px);
+}
+
+.delete-button:disabled {
+    background: #c9a3a3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* BARIS JUDUL LOKASI + TOMBOL TAMBAH */
+.baris-lokasi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0 12px;
+}
+
+.baris-lokasi .judul-lokasi {
+    margin: 0;
+    color: #24558b;
+    font-size: 20px;
+}
+
+.baris-kosong {
+    justify-content: center;
+}
+
+.add-button {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 9px;
+    background: #25a765;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.add-button:hover {
+    background: #198650;
+    color: #fff;
+}
+
+/* FORMULIR TAMBAH */
+.form-lokasi {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(36, 85, 139, 0.12);
+}
+
+/* Teks bantuan di form */
+.form-hint {
+    color: #718096;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+a.delete-button,
+a.delete-button:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* =====================================
+   POPUP KONFIRMASI HAPUS
+   (gaya sama dengan popup hapus di keranjang)
+   POPUP OVERLAY
+===================================== */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(24, 44, 69, 0.45);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.25s;
+
+    z-index: 9999;
+}
+
+.popup-overlay.aktif,
+.popup-overlay:target {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =====================================
+   POPUP BOX
+===================================== */
+
+.popup-box {
+    width: 100%;
+    max-width: 380px;
+
+    padding: 30px 25px;
+
+    background: #fff;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.15);
+
+    transform: translateY(15px);
+
+    transition: 0.25s;
+}
+
+.popup-overlay.aktif .popup-box,
+.popup-overlay:target .popup-box {
+    transform: translateY(0);
+}
+
+
+/* =====================================
+   POPUP ICON
+===================================== */
+
+.popup-icon {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+
+    background: #fff0f0;
+
+    color: #dc3545;
+
+    font-size: 25px;
+}
+
+.popup-icon-info {
+    background: #e8f8ed;
+    color: #2e9d70;
+}
+
+
+/* =====================================
+   POPUP TEXT
+===================================== */
+
+.popup-box h3 {
+    font-size: 20px;
+
+    color: #24558b;
+
+    margin-bottom: 10px;
+}
+
+.popup-box p {
+    color: #718096;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   POPUP BUTTON
+===================================== */
+
+.popup-actions {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.popup-actions button {
+    flex: 1;
+
+    padding: 12px 10px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.popup-batal {
+    background: #edf1f5;
+    color: #52677e;
+}
+
+.popup-batal:hover {
+    background: #dfe5eb;
+}
+
+.popup-konfirmasi {
+    background: #dc3545;
+    color: #fff;
+}
+
+.popup-konfirmasi:hover {
+    background: #bd2534;
+}
+
+.popup-konfirmasi:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    .popup-box {
+        max-width: 340px;
+        padding: 25px 20px;
+    }
+
+    .popup-box h3 {
+        font-size: 18px;
+    }
+
+}
+
+
+/* =====================================
+   POPUP HAPUS TANPA JAVASCRIPT (:target)
+===================================== */
+
+/* Area gelap yang bisa diklik untuk menutup popup */
+.popup-luar {
+    position: absolute;
+    inset: 0;
+}
+
+.popup-overlay .popup-box {
+    position: relative;
+    z-index: 1;
+}
+
+/* Tombol Batal berupa link, tampilannya sama dengan tombol */
+.popup-actions a {
+    flex: 1;
+
+    padding: 12px 10px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
