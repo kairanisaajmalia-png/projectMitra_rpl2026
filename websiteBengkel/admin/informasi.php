@@ -60,8 +60,6 @@ require __DIR__ . '/../assets/layout/header_admin.php';
     $id = (int) $info['id_info'];
     $namaLokasi = $i === 0 ? 'Bengkel Utama'
         : 'Bengkel Cabang' . (count($daftarInfo) > 2 ? ' ' . $i : '');
-    // Bengkel utama baru bisa dihapus kalau sudah tidak ada cabang
-    $bolehHapus = $i > 0 || count($daftarInfo) === 1;
     $lokasi = explode(',', $info['peta'] ?? '');
     $latitude  = trim($lokasi[0] ?? '');
     $longitude = trim($lokasi[1] ?? '');
@@ -138,14 +136,15 @@ require __DIR__ . '/../assets/layout/header_admin.php';
                             Edit
                         </button>
                          <!-- HAPUS -->
-                        <?php if ($bolehHapus) : ?>
+                        <!-- satu-satunya bengkel tidak bisa dihapus -->
+                        <?php if (count($daftarInfo) > 1) : ?>
                             <a href="#hapus-lokasi-<?= $id ?>" class="delete-button">
                                 <i class="fa-solid fa-trash"></i>
                                 Hapus
                             </a>
                         <?php else : ?>
                             <button type="button" class="delete-button" disabled
-                                    title="Hapus cabang terlebih dahulu">
+                                    title="Informasi bengkel satu-satunya tidak bisa dihapus">
                                 <i class="fa-solid fa-trash"></i>
                                 Hapus
                             </button>

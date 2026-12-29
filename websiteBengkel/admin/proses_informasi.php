@@ -18,6 +18,8 @@ if (!punya_akses('kelola_info_toko')) {
     exit;
 }
 
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
 // =====================================
 // FUNGSI PESAN NOTIFIKASI
 // =====================================
@@ -130,15 +132,75 @@ try {
     // ---------- HAPUS ----------
     } elseif ($aksi === 'hapus') {
 
-        $stmt = $koneksi->prepare("DELETE FROM informasi_bengkel WHERE id_info = ?");
-        $stmt->bind_param('i', $id);
-        $stmt->execute();
-        $stmt->close();
+        // Data dengan id terkecil = bengkel utama, sisanya cabang
+        $semua = mysqli_fetch_all(
+            mysqli_query($koneksi, "SELECT * FROM informasi_bengkel ORDER BY id_info"),
+            MYSQLI_ASSOC
+        );
+        $hapusUtama = $semua && (int) $semua[0]['id_info'] === $id;
 
-        set_pesan('success', 'Informasi bengkel berhasil dihapus.');
+        if ($hapusUtama && count($semua) === 1) {
+
+            set_pesan('danger', 'Informasi bengkel satu-satunya tidak bisa dihapus. Gunakan Edit untuk mengubahnya.');
+
+        } elseif ($hapusUtama) {
+
+            $idPengganti = (int) ($_POST['id_pengganti'] ?? 0);
+            $pengganti = null;
+
+            foreach (array_slice($semua, 1) as $cabang) {
+                if ((int) $cabang['id_info'] === $idPengganti) {
+                    $pengganti = $cabang;
+                }
+            }
+
+            if ($pengganti === null) {
+                set_pesan('danger', 'Pilih cabang yang akan menjadi bengkel utama.');
+            } else {
+
+                // Isi cabang dipindah ke baris bengkel utama, lalu baris cabangnya dihapus
+                $koneksi->begin_transaction();
+
+                $stmt = $koneksi->prepare("
+                    UPDATE informasi_bengkel
+                    SET alamat = ?, jam_operasional = ?, layanan = ?,
+                        kontak = ?, dibuat_pada = ?, peta = ?, foto = ?
+                    WHERE id_info = ?
+                ");
+                $stmt->bind_param(
+                    'sssssssi',
+                    $pengganti['alamat'], $pengganti['jam_operasional'], $pengganti['layanan'],
+                    $pengganti['kontak'], $pengganti['dibuat_pada'], $pengganti['peta'],
+                    $pengganti['foto'], $id
+                );
+                $stmt->execute();
+                $stmt->close();
+
+                $stmt = $koneksi->prepare("DELETE FROM informasi_bengkel WHERE id_info = ?");
+                $stmt->bind_param('i', $idPengganti);
+                $stmt->execute();
+                $stmt->close();
+
+                $koneksi->commit();
+
+                set_pesan('success', 'Bengkel utama lama dihapus. Cabang yang dipilih sekarang menjadi bengkel utama.');
+            }
+
+        } else {
+
+            $stmt = $koneksi->prepare("DELETE FROM informasi_bengkel WHERE id_info = ?");
+            $stmt->bind_param('i', $id);
+            $stmt->execute();
+            $stmt->close();
+
+            set_pesan('success', 'Informasi bengkel berhasil dihapus.');
+        }
     }
 
 } catch (mysqli_sql_exception $e) {
+
+    // batalkan perubahan setengah jalan (aman walau tidak ada transaksi)
+    $koneksi->rollback();
 
     set_pesan('danger', 'Terjadi kesalahan pada database.');
 }
